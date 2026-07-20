@@ -60,7 +60,7 @@ export default function LeadersPoint() {
             <CardTitle className="text-lg font-semibold">Registros de Hoje</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            {mockPointRecords.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).map(record => (
+            {mockPointRecords.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()).map(record => (
               <div key={record.id} className="flex items-center justify-between p-4 bg-secondary rounded-xl">
                 <div className="flex items-center gap-3">
                   {record.user && record.user.avatar ? (
