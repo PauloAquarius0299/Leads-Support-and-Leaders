@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --background: 0 0% 99%;
+    --foreground: 240 10% 6%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 6%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 6%;
+
+    /* Brand */
+    --primary: 55 100% 50%; /* #FFEC00 */
+    --primary-foreground: 240 10% 6%;
+
+    /* Surfaces */
+    --secondary: 240 9% 97%;
+    --secondary-foreground: 240 8% 12%;
+
+    --muted: 240 7% 96%;
+    --muted-foreground: 240 5% 45%;
+
+    --accent: 55 100% 96%;
+    --accent-foreground: 240 10% 8%;
+
+    /* Feedback */
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders */
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 55 100% 50%;
+
+    --radius: .75rem;
+
+    /* Charts */
+    --chart-1: 55 100% 50%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 220 80% 55%;
+    --chart-4: 15 90% 60%;
+    --chart-5: 280 75% 60%;
+  }
+
+  .dark {
+    /* Main backgrounds */
+    --background: 240 8% 4%;      /* #0A0A0B */
+    --foreground: 0 0% 97%;
+
+    /* Cards */
+    --card: 240 6% 7%;            /* #111113 */
+    --card-foreground: 0 0% 98%;
+
+    /* Popovers */
+    --popover: 240 8% 4%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Brand */
+    --primary: 55 100% 50%;       /* #FFEC00 */
+    --primary-foreground: 240 10% 5%;
+
+    /* Surfaces */
+    --secondary: 240 5% 10%;      /* #18181B */
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 240 5% 10%;
+    --muted-foreground: 240 5% 68%;
+
+    --accent: 240 5% 13%;         /* #1C1C1F */
+    --accent-foreground: 0 0% 98%;
+
+    /* Feedback */
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders */
+    --border: 240 5% 15%;
+    --input: 240 5% 15%;
+    --ring: 55 100% 50%;
+
+    /* Charts */
+    --chart-1: 55 100% 50%;
+    --chart-2: 160 72% 45%;
+    --chart-3: 210 90% 60%;
+    --chart-4: 25 90% 62%;
+    --chart-5: 285 78% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
