@@ -34,11 +34,31 @@ export default function SupportPoint() {
     !("exitTime" in todayRecord) || !todayRecord.exitTime ? 3 : 4
   );
 
-  const steps = [
-    { label: "Entrada", time: todayRecord && "entryTime" in todayRecord ? todayRecord.entryTime : undefined },
-    { label: "Início Almoço", time: todayRecord && "lunchStart" in todayRecord ? todayRecord.lunchStart : undefined },
-    { label: "Fim Almoço", time: todayRecord && "lunchEnd" in todayRecord ? todayRecord.lunchEnd : undefined },
-    { label: "Saída", time: todayRecord && "exitTime" in todayRecord ? todayRecord.exitTime : undefined },
+  const getRecordTime = (record: unknown, field: "entryTime" | "lunchStart" | "lunchEnd" | "exitTime"): string | undefined => {
+    if (record && typeof record === "object" && field in record) {
+      const value = (record as Record<string, unknown>)[field];
+      return typeof value === "string" ? value : undefined;
+    }
+
+    return undefined;
+  };
+
+  const getTotalHours = (record: unknown): number => {
+    if (record && typeof record === "object" && "totalHours" in record) {
+      const value = (record as Record<string, unknown>).totalHours;
+      return typeof value === "number" ? value : 0;
+    }
+
+    return 0;
+  };
+
+  const todayTotalHours = getTotalHours(todayRecord);
+
+  const steps: { label: string; time?: string }[] = [
+    { label: "Entrada", time: getRecordTime(todayRecord, "entryTime") },
+    { label: "Início Almoço", time: getRecordTime(todayRecord, "lunchStart") },
+    { label: "Fim Almoço", time: getRecordTime(todayRecord, "lunchEnd") },
+    { label: "Saída", time: getRecordTime(todayRecord, "exitTime") },
   ];
 
   const handleStepClick = (step: number) => {
@@ -79,7 +99,7 @@ export default function SupportPoint() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-card-foreground">{todayRecord?.totalHours || 0}h</div>
+            <div className="text-3xl font-bold text-card-foreground">{todayTotalHours || 0}h</div>
           </CardContent>
         </Card>
         <Card>
@@ -90,7 +110,7 @@ export default function SupportPoint() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-card-foreground">{Math.max(0, 8 - (todayRecord?.totalHours || 0))}h</div>
+            <div className="text-3xl font-bold text-card-foreground">{Math.max(0, 8 - (todayTotalHours || 0))}h</div>
           </CardContent>
         </Card>
         <Card>
@@ -208,11 +228,11 @@ export default function SupportPoint() {
               <div key={record.id} className="flex items-center justify-between p-4 bg-secondary rounded-xl">
                 <div>
                   <p className="font-semibold text-card-foreground">
-                    {format(new Date("date" in record ? record.date : record.timestamp), "dd/MM/yyyy", { locale: ptBR })}
+                    {format(new Date(("date" in record ? record.date : record.timestamp) as string | number | Date), "dd/MM/yyyy", { locale: ptBR })}
                   </p>
                   <p className="text-sm text-muted-foreground">
                     {"entryTime" in record
-                      ? `${record.entryTime} - ${record.exitTime || "---"} • Almoço: ${record.lunchStart || "---"} - ${record.lunchEnd || "---"}`
+                      ? `${getRecordTime(record, "entryTime")} - ${getRecordTime(record, "exitTime") || "---"} • Almoço: ${getRecordTime(record, "lunchStart") || "---"} - ${getRecordTime(record, "lunchEnd") || "---"}`
                       : `${"type" in record ? record.type : "Registro"} • ${format(new Date(record.timestamp), "HH:mm", { locale: ptBR })}`}
                   </p>
                 </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+// @ts-ignore: Importing global CSS without type declarations
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
