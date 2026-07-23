@@ -20,12 +20,6 @@ import {
 
 const settingsSections = [
   {
-    label: "Colaboradores",
-    icon: Users,
-    description: "Edite dados gerais dos usuários, status, vínculo com equipe e acesso ao portal.",
-    fields: ["Nome completo", "E-mail corporativo", "Equipe", "Escritório", "Status"],
-  },
-  {
     label: "Cargos",
     icon: Briefcase,
     description: "Gerencie cargos internos, nível hierárquico e permissões vinculadas à função.",
@@ -56,12 +50,6 @@ const settingsSections = [
     fields: ["Nome do status", "Grupo", "Cor visual", "Permite resposta"],
   },
   {
-    label: "Equipes",
-    icon: Users,
-    description: "Gerencie times, gestores responsáveis e distribuição operacional.",
-    fields: ["Nome da equipe", "Gestor", "Área", "Status"],
-  },
-  {
     label: "Permissões",
     icon: Shield,
     description: "Controle acessos administrativos, visualização e ações permitidas.",
@@ -72,12 +60,6 @@ const settingsSections = [
     icon: Bell,
     description: "Defina gatilhos, canais e frequência das notificações do sistema.",
     fields: ["Canal padrão", "Evento", "Responsável", "Ativo"],
-  },
-  {
-    label: "Aparência",
-    icon: Palette,
-    description: "Personalize preferências visuais e identidade apresentada na plataforma.",
-    fields: ["Tema padrão", "Logo", "Cor de destaque", "Layout"],
   },
 ];
 

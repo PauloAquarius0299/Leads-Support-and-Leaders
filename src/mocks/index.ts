@@ -176,7 +176,7 @@ export const mockTickets: Ticket[] = [
     category: "Nova Funcionalidade",
     office: "DM9",
     status: "Em desenvolvimento",
-    priority: "Média",
+    priority: "Normal",
     description: "Gostaríamos de ter um relatório detalhado de leads convertidos.",
     createdAt: new Date(Date.now() - 172800000).toISOString(),
     updatedAt: new Date(Date.now() - 3600000).toISOString(),

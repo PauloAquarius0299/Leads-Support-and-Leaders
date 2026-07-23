@@ -95,7 +95,7 @@ export default function LeadersTickets() {
 
   // Sort tickets by priority (urgent first)
   const sortTickets = (tickets: typeof mockTickets) => {
-    return [...tickets].sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+    return [...tickets].sort((a, b) => priorityOrder[a.priority as keyof typeof priorityOrder] - priorityOrder[b.priority as keyof typeof priorityOrder]);
   };
 
   return (

@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { mockUsers, mockTickets } from "@/mocks";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { User, Mail, Phone, Building, Office, Calendar, Clock, Tag, CheckCircle, AlertTriangle } from "lucide-react";
+import { User, Mail, Phone, Building, Calendar, Clock, Tag, CheckCircle, AlertTriangle } from "lucide-react";
 
 export default function SupportProfile() {
   const currentUser = mockUsers[0];
